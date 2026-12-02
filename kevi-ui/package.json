@@ -1,17 +1,46 @@
 {
-  "name": "kevi-ui",
+  "name": "@tscburak/kevi",
   "version": "0.1.0",
-  "private": true,
-  "description": "Local project planning UI for Beads",
-  "bin": {
-    "kevi": "./bin/kevi.mjs"
+  "description": "Local Kanban and planning UI for Beads",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tscburak/kevi.git",
+    "directory": "kevi-ui"
   },
+  "homepage": "https://github.com/tscburak/kevi/tree/main/kevi-ui#readme",
+  "bugs": {
+    "url": "https://github.com/tscburak/kevi/issues"
+  },
+  "keywords": [
+    "beads",
+    "issue-tracker",
+    "kanban",
+    "project-management",
+    "planning",
+    "roadmap",
+    "gantt"
+  ],
+  "bin": {
+    "kevi": "bin/kevi.mjs"
+  },
+  "files": [
+    "bin/",
+    "public/",
+    "server.mjs",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "start": "node bin/kevi.mjs",
     "start:server": "node server.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "prepublishOnly": "npm test"
   },
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
