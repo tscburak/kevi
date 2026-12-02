@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Beads işlerini backlog, yol haritası, kilometre taşları ve Gantt görünümünde planlayın.">
+    <meta name="color-scheme" content="dark">
+    <title>Kevi proje planlama</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Çalışma alanı gezinmesi">
+        <a class="wordmark" href="?view=overview" aria-label="Kevi genel bakış">kevi</a>
+        <div class="workspace-identity">
+          <span class="workspace-mark" aria-hidden="true">K</span>
+          <span class="workspace-copy">
+            <strong id="workspace-name">Beads çalışma alanı</strong>
+            <small id="workspace-id">Yerel proje</small>
+          </span>
+        </div>
+        <nav class="desktop-nav" aria-label="Ana gezinme">
+          <button class="nav-link" data-view="overview" type="button"><span class="nav-icon" aria-hidden="true">⌂</span>Genel bakış</button>
+          <button class="nav-link" data-view="backlog" type="button"><span class="nav-icon" aria-hidden="true">≡</span>Board</button>
+          <button class="nav-link" data-view="roadmap" type="button"><span class="nav-icon" aria-hidden="true">↗</span>Yol haritası</button>
+          <button class="nav-link" data-view="timeline" type="button"><span class="nav-icon" aria-hidden="true">▤</span>Gantt</button>
+          <button class="nav-link" data-view="milestones" type="button"><span class="nav-icon" aria-hidden="true">◇</span>Kilometre taşları</button>
+          <button class="nav-link" data-view="decisions" type="button"><span class="nav-icon" aria-hidden="true">⌘</span>Kararlar</button>
+        </nav>
+        <details class="mobile-nav">
+          <summary>Gezin</summary>
+          <nav aria-label="Ana gezinme">
+            <button class="nav-link" data-view="overview" type="button">Genel bakış</button>
+            <button class="nav-link" data-view="backlog" type="button">Board</button>
+            <button class="nav-link" data-view="roadmap" type="button">Yol haritası</button>
+            <button class="nav-link" data-view="timeline" type="button">Gantt</button>
+            <button class="nav-link" data-view="milestones" type="button">Kilometre taşları</button>
+            <button class="nav-link" data-view="decisions" type="button">Kararlar</button>
+          </nav>
+        </details>
+        <div class="sidebar-bottom">
+          <div class="connection-state" id="connection-state" role="status">
+            <span class="state-glyph" aria-hidden="true">○</span>
+            <span id="connection-label">Beads’e bağlanıyor</span>
+          </div>
+          <div class="sidebar-foot">Beads ana kayıt olarak kalır.</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs">
+            <span>Kevi</span>
+            <span class="crumb-rule" aria-hidden="true"></span>
+            <span id="view-label">Genel bakış</span>
+          </div>
+          <div class="topbar-actions">
+          <label class="search-control">
+            <span class="search-glyph" aria-hidden="true">⌕</span>
+            <span class="sr-only">İş ara</span>
+            <input id="global-search" type="search" placeholder="İş ara" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+            <button id="add-work" class="button button-primary" type="button">İş ekle</button>
+          </div>
+        </header>
+        <section id="page-content" class="page-content" aria-live="polite">
+          <noscript>
+            <section class="empty-state">
+              <h2>Kevi’nin Beads çalışma alanını yüklemesi için JavaScript gerekli</h2>
+              <p>JavaScript’i etkinleştirip sayfayı yenile. Kevi, düzenleme göndermediğin sürece Beads verini değiştirmez.</p>
+            </section>
+          </noscript>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="issue-dialog" class="dialog">
+      <form id="issue-form" method="dialog">
+        <header class="dialog-header">
+          <div>
+            <h2>İş ekle</h2>
+            <p>Yeni Beads issue oluştur. Kayıt aynı çalışma alanı grafiğinde kalır.</p>
+          </div>
+          <button class="icon-button dialog-close" type="button" aria-label="Pencereyi kapat">×</button>
+        </header>
+        <label class="field">
+          <span>Başlık</span>
+          <input name="title" required maxlength="255" autocomplete="off" placeholder="Sonucu veya görevi tanımla">
+        </label>
+        <div class="field-grid">
+          <label class="field">
+            <span>Tür</span>
+            <select name="issue_type">
+              <option value="story">Story</option>
+              <option value="epic">Epic</option>
+              <option value="task">Görev</option>
+              <option value="feature">Özellik</option>
+              <option value="milestone">Kilometre taşı</option>
+              <option value="decision">Karar</option>
+              <option value="spike">Araştırma</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Öncelik</span>
+            <select name="priority">
+              <option value="0">P0, kritik</option>
+              <option value="1">P1, yüksek</option>
+              <option value="2" selected>P2, normal</option>
+              <option value="3">P3, düşük</option>
+              <option value="4">P4, backlog</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Neden / bağlam</span>
+          <textarea name="description" rows="3" placeholder="Bu iş hangi sonucu destekliyor?"></textarea>
+        </label>
+        <label class="field">
+          <span>Kabul kriterleri</span>
+          <textarea name="acceptance_criteria" rows="3" placeholder="Tamamlandığını hangi gözlemlenebilir sonuç gösterir?"></textarea>
+        </label>
+        <div class="dialog-footer">
+          <p class="form-message" id="issue-form-message" aria-live="polite"></p>
+          <button class="button button-secondary dialog-cancel" type="button">Vazgeç</button>
+          <button class="button button-primary" type="submit">Issue oluştur</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="detail-dialog" class="dialog dialog-wide">
+      <div id="detail-content"></div>
+    </dialog>
+    <div id="live-message" class="sr-only" role="status" aria-live="polite"></div>
+  </body>
+</html>

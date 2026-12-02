@@ -1,0 +1,17 @@
+{
+  "name": "kevi-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local project planning UI for Beads",
+  "bin": {
+    "kevi": "./bin/kevi.mjs"
+  },
+  "scripts": {
+    "start": "node bin/kevi.mjs",
+    "start:server": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
