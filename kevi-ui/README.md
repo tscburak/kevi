@@ -13,7 +13,13 @@ Arayüz Kanban Board ve liste görünümü sunar. Kartları açık, sürüyor ve
 
 ## Tek komutla çalıştır
 
-Kevi'yi yerel paketten bir kez ekle:
+Kevi'yi npm'den global kur:
+
+```powershell
+npm install -g @tscburak/kevi
+```
+
+Depodan yerel kurulum için:
 
 ```powershell
 npm install -g .\kevi-ui
@@ -50,6 +56,25 @@ Ardından `http://127.0.0.1:4173/?sample=1` adresini aç. Örnek verideki Board 
 Bearer token gerekiyorsa `KEVI_BEADS_TOKEN_FILE` ile token dosyasını belirt; ilk token Kevi'ye aktarılır. `KEVI_BD_BIN` ile Beads CLI yolunu, `KEVI_PORT` ile Kevi portunu değiştirebilirsin. `kevi --ui --no-browser` tarayıcı açmadan başlatır. Token sunucu tarafında kalır ve tarayıcıya gönderilmez.
 
 Kevi'yi geliştirme modunda doğrudan çalıştırmak için `cd kevi-ui` ardından `npm start` kullan.
+
+## npm paketi
+
+Paket adı `@tscburak/kevi`, komut adı `kevi`. Yayınlamadan önce paket içeriğini denetle:
+
+```powershell
+cd kevi-ui
+npm test
+npm pack --dry-run
+```
+
+Yayınlamak için npm hesabına giriş yapıp paketi gönder:
+
+```powershell
+npm login
+npm publish --access=public
+```
+
+`prepublishOnly` testleri çalıştırır. Paket yayınlandıktan sonra `npm install -g @tscburak/kevi` yeterli olur ve `kevi` komutu PATH'e gelir.
 
 ## Mevcut sınırlar
 
